@@ -6,16 +6,16 @@
 
       <ul class="navbar-nav me-auto">
         <li class="nav-item">
-          <a class="nav-link" href="/applications/">Applications</a>
+          <a class="nav-link" href="{% url 'applications:list' %}">Applications</a>
         </li>
         <li class="nav-item">
-          <a class="nav-link" href="/companies/">Companies</a>
+          <a class="nav-link" href="{% url 'applications:companies' %}">Companies</a>
         </li>
         <li class="nav-item">
-          <a class="nav-link" href="/dashboard/">Dashboard</a>
+          <a class="nav-link" href="{% url 'dashboard:index' %}">Dashboard</a>
         </li>
         <li class="nav-item">
-          <a class="nav-link" href="/followups/">Follow-ups</a>
+          <a class="nav-link" href="{% url 'applications:followups' %}">Follow-ups</a>
         </li>
       </ul>
 

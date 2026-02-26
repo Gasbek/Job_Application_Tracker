@@ -13,7 +13,7 @@ def redirect_after_login(request, default = "/applications/"):
 @require_http_methods(["GET", "POST"])
 def register_view(request):
     if request.user.is_authenticated:
-        return redirect("/applications/")  # было /application/ (ошибка)
+        return redirect("/applications/")  
 
     if request.method == "POST":
         form = RegisterForm(request.POST)

@@ -107,7 +107,7 @@ AUTH_PASSWORD_VALIDATORS = [
 
 LANGUAGE_CODE = "en-us"
 
-TIME_ZONE = "UTC"
+TIME_ZONE = "Asia/Almaty"
 
 USE_I18N = True
 
@@ -117,7 +117,8 @@ USE_TZ = True
 # Static files (CSS, JavaScript, Images)
 # https://docs.djangoproject.com/en/6.0/howto/static-files/
 
-STATIC_URL = "static/"
-LOGIN_URL = "accounts/login"
+STATIC_URL = "/static/"
+
+LOGIN_URL = "/accounts/login"
 LOGIN_REDIRECT_URL = "/applications/"
-LOGOUT_URL = "/"
+LOGOUT_REDIRECT_URL = "/"
