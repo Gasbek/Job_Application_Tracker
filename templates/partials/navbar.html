@@ -1,50 +1,41 @@
-<nav class="navbar navbar-expand-lg navbar-dark bg-dark">
-  <div class="container">
+<nav class="navbar navbar-dark bg-dark py-2">
+  <div class="container d-flex justify-content-between">
+
+    <!-- Левый верх: бренд -->
     <a class="navbar-brand" href="/">JAT</a>
 
-    <div class="collapse navbar-collapse show">
+    <!-- Правый верх: auth -->
+    <div>
+      {% if user.is_authenticated %}
+        <span class="text-light me-3">{{ user.username }}</span>
+        <a class="btn btn-outline-light btn-sm" href="{% url 'accounts:logout' %}">
+          Logout
+        </a>
+      {% else %}
+        <a class="btn btn-outline-light btn-sm me-2" href="{% url 'accounts:login' %}">
+          Login
+        </a>
+        <a class="btn btn-light btn-sm" href="{% url 'accounts:register' %}">
+          Register
+        </a>
+      {% endif %}
+    </div>
 
-      <ul class="navbar-nav me-auto">
-        <li class="nav-item">
-          <a class="nav-link" href="{% url 'applications:list' %}">Applications</a>
-        </li>
-        <li class="nav-item">
-          <a class="nav-link" href="{% url 'applications:companies' %}">Companies</a>
-        </li>
-        <li class="nav-item">
-          <a class="nav-link" href="{% url 'dashboard:index' %}">Dashboard</a>
-        </li>
-        <li class="nav-item">
-          <a class="nav-link" href="{% url 'applications:followups' %}">Follow-ups</a>
-        </li>
-      </ul>
+  </div>
+</nav>
 
-      <ul class="navbar-nav ms-auto">
-        {% if user.is_authenticated %}
-          <li class="nav-item">
-            <span class="navbar-text me-3">
-              {{ user.username }}
-            </span>
-          </li>
-          <li class="nav-item">
-            <a class="nav-link" href="{% url 'accounts:logout' %}">
-              Logout
-            </a>
-          </li>
-        {% else %}
-          <li class="nav-item">
-            <a class="nav-link" href="{% url 'accounts:login' %}">
-              Login
-            </a>
-          </li>
-          <li class="nav-item">
-            <a class="nav-link" href="{% url 'accounts:register' %}">
-              Register
-            </a>
-          </li>
-        {% endif %}
-      </ul>
+
+<nav class="navbar navbar-expand-lg navbar-dark bg-secondary">
+  <div class="container">
+
+    <div class="navbar-nav">
+
+      <a class="nav-link" href="{% url 'applications:list' %}">Applications</a>
+      <a class="nav-link" href="{% url 'applications:companies' %}">Companies</a>
+      <a class="nav-link" href="{% url 'dashboard:index' %}">Dashboard</a>
+      <a class="nav-link" href="{% url 'applications:followups' %}">Follow-ups</a>
 
     </div>
+
   </div>
 </nav>
