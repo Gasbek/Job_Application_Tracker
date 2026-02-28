@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h2 class="mb-3">Company</h2>
+
+<form method="post" class="card card-body">
+  {% csrf_token %}
+
+  {{ form.as_p }}
+
+  <div class="d-flex gap-2 mt-2">
+    <button type="submit" class="btn btn-success">Save</button>
+    <a class="btn btn-secondary" href="{% url 'applications:company_list' %}">
+      Cancel
+    </a>
+  </div>
+</form>
+{% endblock %}

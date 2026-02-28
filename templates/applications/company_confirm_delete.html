@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h2 class="mb-3">Delete company</h2>
+
+<div class="alert alert-warning">
+  Are you sure you want to delete <strong>{{ company.name }}</strong>?
+</div>
+
+<form method="post">
+  {% csrf_token %}
+  <button type="submit" class="btn btn-danger">Delete</button>
+  <a class="btn btn-secondary" href="{% url 'applications:company_list' %}">
+    Cancel
+  </a>
+</form>
+{% endblock %}
