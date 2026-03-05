@@ -1,14 +1,14 @@
 from django.shortcuts import render, redirect, get_object_or_404
 from django.contrib.auth.decorators import login_required 
-from .models import Company 
-from .forms import CompanyForm
 
+from .models import Company, Application
+from .forms import CompanyForm, ApplicationForm
 
 #основная станица
 def home(request):
     return render(request, "home.html")
 @login_required
-def appliscation_list(request):
+def application_list(request):
     return render(request, "applications/applications_list.html")
 
 @login_required
@@ -17,13 +17,14 @@ def followups(request):
 
 
 
+
+
+
 #компании
 @login_required
 def company_list(request): 
     companies = Company.objects.filter(user=request.user)
     return render(request, "applications/company_list.html", {"companies": companies})
-
-
 
 
 @login_required
@@ -38,8 +39,6 @@ def company_create(request):
     else:
         form = CompanyForm()
     return render(request, "applications/company_form.html", {"form":form}) 
-
-
 
 
 @login_required
@@ -58,8 +57,6 @@ def company_update(request, pk):
     return render(request, "applications/company_form.html", {"form": form})
 
 
-
-
 @login_required 
 def company_delete(request, pk):
     company = get_object_or_404(Company, pk=pk, user=request.user)
@@ -69,5 +66,71 @@ def company_delete(request, pk):
         return redirect ("applications:company_list")
     return render(request, "applications/company_confirm_delete.html",{"company":company})
     
+
+
+# Application
+@login_required
+def application_list(request):
+    applications = (
+        Application.objects
+        .filter(user=request.user)
+        .select_related("company")
+        .order_by("-created_at")
+    )
+    return render(request, "applications/application_list.html", {"applications": applications})
+
+
+@login_required
+def application_detail(request, pk):
+    application = get_object_or_404(Application, pk=pk, user=request.user)
+    return render(request, "applications/application_detail.html", {"application": application})
+
+
+@login_required
+def application_create(request):
+    if request.method == "POST":
+        form = ApplicationForm(request.POST, user=request.user)
+        if form.is_valid():
+            application = form.save(commit=False)
+            application.user = request.user
+            application.save()
+            return redirect("applications:application_list")
+    else:
+        form = ApplicationForm(user=request.user)
+
+    return render(request, "applications/application_form.html", {"form": form})
+
+
+@login_required
+def application_update(request, pk):
+    application = get_object_or_404(Application, pk=pk, user=request.user)
+
+    if request.method == "POST":
+        form = ApplicationForm(request.POST, instance=application, user=request.user)
+        if form.is_valid():
+            form.save()
+            return redirect("applications:application_list")
+    else:
+        form = ApplicationForm(instance=application, user=request.user)
+
+    return render(request, "applications/application_form.html", {"form": form})
+
+
+@login_required
+def application_delete(request, pk):
+    application = get_object_or_404(Application, pk=pk, user=request.user)
+
+    if request.method == "POST":
+        application.delete()
+        return redirect("applications:application_list")
+
+    return render(
+        request,
+        "applications/application_confirm_delete.html",
+        {"application": application},
+    )
+    
+
+
     
     
