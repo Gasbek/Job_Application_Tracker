@@ -130,7 +130,58 @@ def application_delete(request, pk):
         {"application": application},
     )
     
+@login_required
+def pipeline(request): 
+    applied = Application.objects.filter(
+        user = request.user, 
+        status = Application.STATUS_APPLIED
+    )
+
+    interview = Application.objects.filter(
+        user = request.user,
+        status = Application.STATUS_INTERVIEW
+    )
+
+    offer = Application.objects.filter(
+        user = request.user,
+        status = Application.STATUS_OFFER
+    )
+
+    rejected = Application.objects.filter(
+        user = request.user, 
+        status = Application.STATUS_REJECTED
+    )
+
+    context = {
+        "applied" : applied,
+        "interview" : interview, 
+        "offer" : offer, 
+        "rejected" : rejected,
+    }
+
+    return render(request, "applications/pipeline.hmtl", {"context" : context})
+
+def change_status(request, pk, status):
+    application = get_object_or_404(
+        Application,
+        pk=pk,
+        user=request.user
+    )
+
+    allowed_statuses = [
+        Application.STATUS_APPLIED,
+        Application.STATUS_INTERVIEW,
+        Application.STATUS_OFFER,
+        Application.STATUS_REJECTED,
+    ]
+
+    if status in allowed_statuses:
+        application.status = status
+        application.save()
+
+    return redirect("applications:pipeline")
 
 
-    
+
+
     

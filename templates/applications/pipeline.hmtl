@@ -1,0 +1,89 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container mt-4">
+    <h2 class="mb-4">Application Pipeline</h2>
+
+    <div class="row">
+        <div class="col-md-3">
+            <h4>Applied</h4>
+            {% for app in applied %}
+                <div class="card mb-3">
+                    <div class="card-body">
+                        <strong>{{ app.company }}</strong><br>
+                        {{ app.position }}
+
+                        <div class="mt-3 d-flex flex-wrap gap-2">
+                            <a href="{% url 'applications:change_status' app.pk 'interview' %}" class="btn btn-sm btn-outline-primary">Interview</a>
+                            <a href="{% url 'applications:change_status' app.pk 'offer' %}" class="btn btn-sm btn-outline-success">Offer</a>
+                            <a href="{% url 'applications:change_status' app.pk 'rejected' %}" class="btn btn-sm btn-outline-danger">Rejected</a>
+                        </div>
+                    </div>
+                </div>
+            {% empty %}
+                <p>No applications</p>
+            {% endfor %}
+        </div>
+
+        <div class="col-md-3">
+            <h4>Interview</h4>
+            {% for app in interview %}
+                <div class="card mb-3">
+                    <div class="card-body">
+                        <strong>{{ app.company }}</strong><br>
+                        {{ app.position }}
+
+                        <div class="mt-3 d-flex flex-wrap gap-2">
+                            <a href="{% url 'applications:change_status' app.pk 'applied' %}" class="btn btn-sm btn-outline-secondary">Applied</a>
+                            <a href="{% url 'applications:change_status' app.pk 'offer' %}" class="btn btn-sm btn-outline-success">Offer</a>
+                            <a href="{% url 'applications:change_status' app.pk 'rejected' %}" class="btn btn-sm btn-outline-danger">Rejected</a>
+                        </div>
+                    </div>
+                </div>
+            {% empty %}
+                <p>No applications</p>
+            {% endfor %}
+        </div>
+
+        <div class="col-md-3">
+            <h4>Offer</h4>
+            {% for app in offer %}
+                <div class="card mb-3">
+                    <div class="card-body">
+                        <strong>{{ app.company }}</strong><br>
+                        {{ app.position }}
+
+                        <div class="mt-3 d-flex flex-wrap gap-2">
+                            <a href="{% url 'applications:change_status' app.pk 'applied' %}" class="btn btn-sm btn-outline-secondary">Applied</a>
+                            <a href="{% url 'applications:change_status' app.pk 'interview' %}" class="btn btn-sm btn-outline-primary">Interview</a>
+                            <a href="{% url 'applications:change_status' app.pk 'rejected' %}" class="btn btn-sm btn-outline-danger">Rejected</a>
+                        </div>
+                    </div>
+                </div>
+            {% empty %}
+                <p>No applications</p>
+            {% endfor %}
+        </div>
+
+        <div class="col-md-3">
+            <h4>Rejected</h4>
+            {% for app in rejected %}
+                <div class="card mb-3">
+                    <div class="card-body">
+                        <strong>{{ app.company }}</strong><br>
+                        {{ app.position }}
+
+                        <div class="mt-3 d-flex flex-wrap gap-2">
+                            <a href="{% url 'applications:change_status' app.pk 'applied' %}" class="btn btn-sm btn-outline-secondary">Applied</a>
+                            <a href="{% url 'applications:change_status' app.pk 'interview' %}" class="btn btn-sm btn-outline-primary">Interview</a>
+                            <a href="{% url 'applications:change_status' app.pk 'offer' %}" class="btn btn-sm btn-outline-success">Offer</a>
+                        </div>
+                    </div>
+                </div>
+            {% empty %}
+                <p>No applications</p>
+            {% endfor %}
+        </div>
+    </div>
+</div>
+{% endblock %}

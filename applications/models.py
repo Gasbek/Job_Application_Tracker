@@ -1,5 +1,6 @@
 from django.db import models
 from django.conf import settings
+from django.contrib.auth.models import User
 
 class Company(models.Model):
     user = models.ForeignKey(settings.AUTH_USER_MODEL,on_delete=models.CASCADE, related_name="companies")
@@ -15,20 +16,21 @@ class Company(models.Model):
 
 
 class Application(models.Model):
-    class Status(models.TextChoices):
-        APPLIED = "applied", "Applied"
-        SCREENING = "screening", "Screening"
-        INTERVIEW = "interview", "Interview"
-        OFFER = "offer", "Offer"
-        REJECTED = "rejected", "Rejected"
-        WITHDRAW = "withdraw", "Withdraw"
 
-    user = models.ForeignKey(
-        settings.AUTH_USER_MODEL,
-        on_delete = models.CASCADE,
-        related_name="applications",
-        null=True,
-    )
+    user = models.ForeignKey(User, on_delete = models.CASCADE)
+    
+    STATUS_APPLIED = "applied"
+    STATUS_INTERVIEW = "interview"
+    STATUS_OFFER = "offer"
+    STATUS_REJECTED = "rejected"
+
+    STATUS_CHOICES = [
+        (STATUS_APPLIED, "Applied"),
+        (STATUS_INTERVIEW, "Interview"),
+        (STATUS_OFFER, "Offer"),
+        (STATUS_REJECTED, "Rejected"),
+    ]
+
 
     company = models.ForeignKey(
         Company,
@@ -41,8 +43,8 @@ class Application(models.Model):
 
     status = models.CharField(
         max_length=20,
-        choices= Status.choices, 
-        default= Status.APPLIED,
+        choices= STATUS_CHOICES, 
+        default= STATUS_APPLIED,
 
     )
 

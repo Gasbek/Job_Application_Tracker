@@ -20,5 +20,8 @@ urlpatterns = [
     path("applications/<int:pk>/edit/", views.application_update, name="application_update"),
     path("applications/<int:pk>/delete/", views.application_delete, name="application_delete"),
 
+    path("pipeline/", views.pipeline, name = "pipeline"),
+    path("applications/<int:pk>/status/<str:status>/", views.change_status, name="change_status"),
+
 ]
 

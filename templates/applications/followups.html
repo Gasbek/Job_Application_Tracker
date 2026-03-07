@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Follow-ups</h1>
+<table>
+    <thead>
+        <tr>
+            <th>Company</th>
+            <th>Position</th>
+            <th>Follow-up date</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for followup in followups %}
+        <tr>
+            <td>{{ followup.company_name }}</td>
+            <td>{{ followup.position }}</td>
+            <td>{{ followup.followup_date }}</td>
+        </tr>
+        {% empty %}
+        <tr>
+            <td colspan="3">No follow-ups yet.</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

@@ -27,3 +27,4 @@ class ApplicationForm(forms.ModelForm):
             self.fields["company"].queryset = Company.objects.filter(user=user)
             
 
+
