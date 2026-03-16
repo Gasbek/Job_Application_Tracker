@@ -17,8 +17,6 @@ class Company(models.Model):
 
 class Application(models.Model):
 
-    user = models.ForeignKey(User, on_delete = models.CASCADE)
-    
     STATUS_APPLIED = "applied"
     STATUS_INTERVIEW = "interview"
     STATUS_OFFER = "offer"
@@ -30,8 +28,7 @@ class Application(models.Model):
         (STATUS_OFFER, "Offer"),
         (STATUS_REJECTED, "Rejected"),
     ]
-
-
+    
     company = models.ForeignKey(
         Company,
         on_delete=models.CASCADE,
@@ -39,20 +36,17 @@ class Application(models.Model):
         null=True,
     )
 
-    position = models.CharField(max_length=255)
-
     status = models.CharField(
         max_length=20,
         choices= STATUS_CHOICES, 
         default= STATUS_APPLIED,
 
     )
-
+    user = models.ForeignKey(User, on_delete = models.CASCADE)
+    position = models.CharField(max_length=255)
     salary_range = models.CharField(max_length=255, blank=True)
-    source = models.CharField(max_length=255, blank=True)
     applied_date = models.DateField(null=True, blank=True)
     notes = models.TextField(blank=True)
-    last_contact_date = models.DateField(null=True, blank=True)
     next_followup_date = models.DateField(null=True, blank=True)
     created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)

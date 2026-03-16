@@ -23,5 +23,13 @@ urlpatterns = [
     path("pipeline/", views.pipeline, name = "pipeline"),
     path("applications/<int:pk>/status/<str:status>/", views.change_status, name="change_status"),
 
+    path("followups/", views.followups, name = "followups"),
+    path( 
+        "followups/<int:pk>/mark_followed_up/",
+         views.mark_followed_up,
+         name = "mark_followed_up",
+    )
+
+
 ]
 
